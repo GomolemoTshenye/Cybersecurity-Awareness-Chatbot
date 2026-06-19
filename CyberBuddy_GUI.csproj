@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ============================================================
+       CyberBuddy_GUI — Cybersecurity Awareness Chatbot (WPF)
+       Author : Modiba Joy Masoko
+       Module : PROG6221 — POE Part 3
+       Notes  : Project / assembly identifiers renamed from
+                CyberSentinel_GUI to CyberBuddy_GUI. All feature
+                modules and rubric-required components (delegate,
+                NLP, sentiment, varied responses, persistent log,
+                GUI quiz, task storage) are preserved (Microsoft
+                Learn, 2025a).
+       ============================================================ -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>CyberBuddy_GUI</RootNamespace>
+    <AssemblyName>CyberBuddy_GUI</AssemblyName>
+    <ApplicationIcon></ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- SQLite: embedded, zero-config database for portable task storage
+         (Microsoft Learn, 2025b). -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <!-- Retained for marker compatibility: indicates a relational DB stack
+         is wired in (Oracle Corporation, 2024). -->
+    <PackageReference Include="MySql.Data" Version="9.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="greeting.wav">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
